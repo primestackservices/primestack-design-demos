@@ -1,0 +1,5 @@
+# Demo site. Remove the Disallow line only if you want this demo indexed.
+User-agent: *
+Disallow: /
+
+Sitemap: https://primestackservices.github.io/primestack-design-demos/flowfix/sitemap.xml
