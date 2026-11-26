@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ridge House — A Custom Home, Built Around Its People | DESIGN DEMO</title>
+<meta name="description" content="Concept demo: a premium custom-home showcase. The Ridge House — a flagship custom home project. Design demo by PrimeStack Services — not a real business.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0A1828;--deep:#12233a;--amber:#F5B041;--cream:#F7F3EC;--ink:#1c2b3a;--muted:#5c6b7a;--line:#e5ddd0}
+body{font-family:'Inter',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+a{text-decoration:none}
+.demo-bar{background:var(--amber);color:#1a1206;text-align:center;font-weight:700;font-size:13px;letter-spacing:.08em;padding:10px 16px;text-transform:uppercase}
+.demo-bar span{opacity:.75;font-weight:600}
+header{background:rgba(10,24,40,.92);backdrop-filter:blur(8px);color:#eef2f6;position:fixed;top:34px;left:0;right:0;z-index:20}
+.nav{max-width:1180px;margin:0 auto;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:#fff}
+.logo b{color:var(--amber)}
+.nav a.cta{background:var(--amber);color:#1a1206;font-weight:700;padding:10px 20px;border-radius:999px;font-size:14px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5% 0;background:linear-gradient(180deg,rgba(10,24,40,.25) 0%,rgba(10,24,40,.55) 55%,#0A1828 100%),linear-gradient(135deg,#274b73 0%,#0A1828 55%,#3a2c12 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 30%,rgba(245,176,65,.28),transparent 70%),radial-gradient(500px 260px at 15% 60%,rgba(120,170,220,.18),transparent 70%)}
+.hero .house{position:absolute;right:6%;bottom:0;width:min(560px,70vw);opacity:.9}
+.hero .inner{position:relative;max-width:1180px;margin:0 auto;width:100%;padding:180px 0 70px}
+.hero .kicker{color:var(--amber);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(46px,8vw,88px);max-width:820px;margin:16px 0 0}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero p{color:#c7d3de;max-width:600px;margin:20px 0 0;font-size:19px}
+.hero .btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
+.btn-amber{background:var(--amber);color:#1a1206}
+.btn-ghost{border:2px solid #5a7ba3;color:#fff}
+.specs{position:relative;display:flex;gap:40px;flex-wrap:wrap;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18);color:#c7d3de;font-size:14px}
+.specs b{display:block;color:#fff;font-family:'Sora',sans-serif;font-size:20px}
+section{max-width:1180px;margin:0 auto;padding:84px 5%}
+.eyebrow{color:#b97f14;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(30px,4.5vw,46px);margin:12px 0 14px;color:var(--navy)}
+.lede{color:var(--muted);font-size:18px;max-width:700px}
+.story{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.story p{color:var(--muted);font-size:17px;margin-top:16px}
+.story p:first-of-type{margin-top:0}
+.quote{background:var(--navy);color:#eef2f6;border-radius:22px;padding:38px 34px;position:sticky;top:120px}
+.quote p{font-family:'Sora',sans-serif;font-size:21px;line-height:1.45;color:#fff}
+.quote span{display:block;margin-top:16px;color:var(--amber);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+.tile{border-radius:20px;min-height:300px;display:flex;align-items:flex-end;padding:28px;color:#fff;position:relative;overflow:hidden}
+.tile h3{font-size:24px;position:relative}
+.tile p{font-size:14.5px;color:rgba(255,255,255,.85);position:relative}
+.t1{background:linear-gradient(160deg,rgba(10,24,40,.15),rgba(10,24,40,.75)),linear-gradient(135deg,#8a6a3b,#5c4630)}
+.t2{background:linear-gradient(160deg,rgba(10,24,40,.15),rgba(10,24,40,.75)),linear-gradient(135deg,#274b73,#0A1828)}
+.t3{background:linear-gradient(160deg,rgba(10,24,40,.15),rgba(10,24,40,.75)),linear-gradient(135deg,#3f5a3a,#22301f)}
+.t4{background:linear-gradient(160deg,rgba(10,24,40,.15),rgba(10,24,40,.75)),linear-gradient(135deg,#6b4a5e,#3a2733)}
+.tile .tag{position:absolute;top:18px;left:18px;background:rgba(10,24,40,.6);border:1px solid rgba(255,255,255,.25);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 26px}
+.step .n{font-family:'Sora',sans-serif;font-size:34px;font-weight:800;color:var(--amber)}
+.step h3{font-size:19px;color:var(--navy);margin:10px 0 6px}
+.step p{font-size:15px;color:var(--muted)}
+.finishes{background:var(--navy);border-radius:28px;padding:64px 6%;color:#eef2f6}
+.finishes h2{color:#fff}
+.finishes .lede{color:#aab8c5}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px}
+.fin{background:#12233a;border:1px solid #22395a;border-radius:16px;padding:22px}
+.fin h3{color:var(--amber);font-size:17px;margin-bottom:6px}
+.fin p{color:#aab8c5;font-size:14.5px}
+.cta-band{text-align:center;padding:20px 5% 90px}
+.cta-band h2{max-width:700px;margin:12px auto 14px}
+.cta-band p{color:var(--muted);max-width:560px;margin:0 auto;font-size:18px}
+.cta-band .btn{margin-top:28px}
+footer{background:var(--navy);color:#7d8fa1;text-align:center;padding:30px 5% 40px;font-size:13px;border-top:1px solid #1b324f}
+footer b{color:var(--amber)}
+@media(max-width:820px){.story{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.quote{position:static}.hero .house{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Design Demo — concept sample by PrimeStack Services <span>· Not a real business · Home, name &amp; details are samples</span></div>
+<header><div class="nav"><a class="logo" href="../multitrade-hub/">OneRoof <b>Trades</b></a><a class="cta" href="#start">Start your custom home →</a></div></header>
+
+<div class="hero">
+<svg class="house" viewBox="0 0 560 260" fill="none" aria-hidden="true"><path d="M40 260V140l200-100 200 100v120" stroke="#F5B041" stroke-width="3"/><path d="M90 260V170h130v90M340 260V170h130v90M225 260v-70h110v70" stroke="#eef2f6" stroke-width="2.5"/><rect x="255" y="205" width="50" height="55" fill="#F5B041" opacity=".85"/><path d="M20 140h520" stroke="#5a7ba3" stroke-width="2"/><circle cx="470" cy="55" r="26" fill="#F5B041" opacity=".8"/><path d="M60 260h440" stroke="#3a5578" stroke-width="2"/></svg>
+<div class="inner">
+<p class="kicker">Flagship custom home · Concept showcase</p>
+<h1>The Ridge House.<br><em>Built around the people who live in it.</em></h1>
+<p>A custom home is not a product off a shelf. It is a house shaped by the family inside it — the way they cook, gather, rest and grow.</p>
+<div class="btns"><a class="btn btn-amber" href="#story">Read the story</a><a class="btn btn-ghost" href="#process">See how it is built</a></div>
+<div class="specs">
+<div><b>Four bedrooms</b>Family home, two floors</div>
+<div><b>Open-plan living</b>Kitchen, dining &amp; garden room</div>
+<div><b>Private plot</b>Woodland edge, south-facing garden</div>
+<div><b>Owner-builder</b>Built the owner-builder way</div>
+</div>
+</div>
+</div>
+
+<section id="story">
+<div class="story">
+<div>
+<p class="eyebrow">The story</p>
+<h2>A home that started as a sketch on a kitchen table</h2>
+<p>Every custom home starts the same way: a conversation, not a catalogue. The family knew how they wanted to live — big kitchen, light in the mornings, a garden room for slow evenings — and the house was drawn around that, not the other way round.</p>
+<p>The build followed the owner-builder way. The family made the decisions; one coordinated team delivered the trades in order. When the kitchen needed to move six inches, it moved — because the plan was theirs, and the team was one team.</p>
+<p>This page is a concept showcase: the house, the name and the details are samples, showing what a flagship custom-home page can feel like.</p>
+</div>
+<div class="quote"><p>“A custom home should fit the family like a good coat — made to measure, never off the peg.”</p><span>Concept quote · Sample wording</span></div>
+</div>
+</section>
+
+<section>
+<p class="eyebrow">Inside the home</p>
+<h2>Rooms with a reason</h2>
+<p class="lede">Every room in the house earns its place. These are sample views showing how a project gallery can carry the story.</p>
+<div class="gallery">
+<div class="tile t1"><span class="tag">Sample view</span><div><h3>The kitchen</h3><p>Oak, stone and morning light — the room the whole house gathers in.</p></div></div>
+<div class="tile t2"><span class="tag">Sample view</span><div><h3>The living room</h3><p>High ceilings, deep windows, and a fireplace built to be used.</p></div></div>
+<div class="tile t3"><span class="tag">Sample view</span><div><h3>The garden room</h3><p>Glass on three sides, opening straight onto the garden.</p></div></div>
+<div class="tile t4"><span class="tag">Sample view</span><div><h3>The main bedroom</h3><p>Quiet, warm, and facing the morning sun.</p></div></div>
+</div>
+</section>
+
+<section id="process">
+<p class="eyebrow">The process</p>
+<h2>Design. Build. Handover.</h2>
+<div class="process">
+<div class="step"><div class="n">01</div><h3>Design</h3><p>We start with how you live. Plans, materials and light are worked out together, before a single brick is laid.</p></div>
+<div class="step"><div class="n">02</div><h3>Build</h3><p>Thirteen trades, one sequence, one point of contact. You sign off each stage as the house takes shape.</p></div>
+<div class="step"><div class="n">03</div><h3>Handover</h3><p>A proper walkthrough, snagging, and a clear record of what was done — then the keys, and the house is yours.</p></div>
+</div>
+</section>
+
+<section>
+<div class="finishes">
+<p class="eyebrow" style="color:var(--amber)">Finishes</p>
+<h2>Details you touch every day</h2>
+<p class="lede">A custom home is judged by its finishes. These are sample selections showing how the materials story is told.</p>
+<div class="fin-grid">
+<div class="fin"><h3>Oak floors</h3><p>Wide-plank oak through the living spaces, laid by hand.</p></div>
+<div class="fin"><h3>Stone worktops</h3><p>Honed stone in the kitchen, chosen for cooking, not for show.</p></div>
+<div class="fin"><h3>Handmade tiles</h3><p>Glazed tiles in the bathrooms, each one slightly different.</p></div>
+<div class="fin"><h3>Triple glazing</h3><p>Warm in winter, quiet all year, light all day.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cta-band" id="start">
+<p class="eyebrow">Your turn</p>
+<h2>Your home starts with a conversation</h2>
+<p>A custom home, a renovation, or a project still only in your head — start with a conversation, not a contract.</p>
+<a class="btn btn-amber" href="../multitrade-hub/#contact">Tell us about your project →</a>
+</section>
+
+<footer><b>DESIGN DEMO</b> — The Ridge House is a concept showcase, not a real home or a real project. Name, details and wording are samples.<br>Concept demo by PrimeStack Services · primestackservices.com · See also: <a href="../multitrade-hub/" style="color:var(--amber)">Multi-trade hub</a> · <a href="../owner-builder-model/" style="color:var(--amber)">Owner-builder model</a></footer>
+</body>
+</html>
