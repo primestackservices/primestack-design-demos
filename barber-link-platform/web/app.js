@@ -138,7 +138,7 @@
       var salons = res[0], areas = res[1];
       var soon = areas.filter(function (a) { return !a.active; }).map(function (a) { return nm(a); });
       show(
-        h('div', { class: 'stack' },
+        h('div', { class: 'stack hero' },
           h('div', { class: 'row' }, h('span', { class: 'tag', text: t('home.area') })),
           h('h1', { text: t('home.title') }),
           h('p', { class: 'sub', text: t('home.sub') })),
@@ -258,7 +258,7 @@
     paintServices(); paintDays(); paintPay();
     show(
       h('a', { href: '#/', class: 'sub', text: t('common.back') }),
-      h('div', { class: 'row' },
+      h('div', { class: 'row salon-head' },
         h('div', { class: 'mono', 'aria-hidden': 'true', text: nm(salon).charAt(0) }),
         h('div', null, h('h1', { text: nm(salon) }), h('div', { class: 'sub', text: nm(salon, 'address') + ' · ★ ' + ratingText(salon) }))),
       form);
