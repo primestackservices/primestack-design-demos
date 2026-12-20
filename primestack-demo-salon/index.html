@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeStack Demo Salon — Booking App Sample</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#0a1828;color:#fff;min-height:100vh}
+.demo{background:#f5b041;color:#0a1828;text-align:center;font-weight:800;padding:10px;font-size:14px;letter-spacing:.5px}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 90px}
+.hero{border-radius:20px;overflow:hidden;margin:16px 0;background:linear-gradient(135deg,#122a47,#0a1828);border:1px solid #f5b04155}
+.hero img{width:100%;height:180px;object-fit:cover;display:block}
+.hero div{padding:18px}
+h1{font-size:26px} .sub{color:#cbd5e1;margin-top:6px;font-size:14px;line-height:1.5}
+h2{font-size:18px;margin:22px 0 10px;color:#f5b041}
+.card{background:#122a47;border:1px solid #ffffff22;border-radius:16px;padding:14px;margin-bottom:10px}
+.svc{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.svc.sel{border-color:#f5b041;background:#1a365a}
+.price{color:#f5b041;font-weight:800}
+small{color:#94a3b8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;background:#122a47;border:1px solid #ffffff33;cursor:pointer;font-size:14px}
+.chip.sel{background:#f5b041;color:#0a1828;font-weight:700}
+.chip.booked{opacity:.35;text-decoration:line-through;pointer-events:none}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#0f233d;color:#fff;margin-bottom:10px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#f5b041;color:#0a1828;font-weight:800;font-size:16px;cursor:pointer}
+button.ghost{background:transparent;color:#f5b041;border:1px solid #f5b041;margin-top:10px}
+.bk{display:flex;justify-content:space-between;gap:10px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f5b041;color:#0a1828;font-weight:700}
+.tag.conf{background:#22c55e;color:#fff}.tag.canc{background:#ef4444;color:#fff}
+.mini{width:auto;padding:7px 12px;font-size:13px;margin-left:6px}
+.pkg{line-height:1.9;font-size:15px}
+.note{background:#0f233d;border-left:4px solid #f5b041;padding:12px;border-radius:10px;font-size:14px;line-height:1.6;color:#e2e8f0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0f233d;display:flex;justify-content:center;gap:6px;padding:10px;border-top:1px solid #ffffff22}
+.tabs button{width:auto;padding:10px 16px;background:transparent;color:#cbd5e1;font-size:14px}
+.tabs button.on{background:#f5b041;color:#0a1828}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="demo">DESIGN DEMO — SAMPLE APP · NOT A REAL BUSINESS</div>
+<div class="wrap">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="Salon">
+    <div><h1>PrimeStack Demo Salon</h1><p class="sub">Book your appointment in under a minute. Choose a service, pick a stylist, choose a time that suits you.</p></div>
+  </div>
+
+  <section id="tab-book">
+    <h2>1. Choose a service</h2><div id="services"></div>
+    <h2>2. Choose your stylist</h2><div class="chips" id="stylists"></div>
+    <h2>3. Pick a date</h2><input type="date" id="date">
+    <h2>4. Pick a time</h2><div class="chips" id="slots"></div>
+    <h2>5. Your details</h2>
+    <input id="name" placeholder="Your name">
+    <input id="phone" placeholder="Phone / WhatsApp number">
+    <button onclick="book()">Confirm booking</button>
+    <div id="confirm" style="margin-top:14px"></div>
+  </section>
+
+  <section id="tab-mine" class="hidden">
+    <h2>My bookings</h2><div id="my"></div>
+    <h2>Reminders</h2>
+    <div class="note">🔔 Push notification preview:<br><b>Reminder:</b> Your appointment at PrimeStack Demo Salon is tomorrow. Tap to view or reschedule.</div>
+  </section>
+
+  <section id="tab-admin" class="hidden">
+    <h2>Admin panel</h2><p class="sub" style="margin-bottom:12px">Business owner view — confirm or cancel bookings.</p><div id="admin"></div>
+  </section>
+
+  <section id="tab-pkg" class="hidden">
+    <h2>Booking app package</h2>
+    <div class="card pkg">
+      <b style="color:#f5b041;font-size:22px">£4,500</b> · ready in 10–14 days<br>
+      ✓ Booking form with date, time &amp; service<br>
+      ✓ Calendar with available time slots<br>
+      ✓ Customer details &amp; booking history<br>
+      ✓ Admin panel to manage bookings<br>
+      ✓ Push notification reminders<br>
+      ✓ Android &amp; iPhone<br>
+      ✓ Your logo &amp; colours<br>
+      ✓ 7 days support after delivery
+    </div>
+    <p class="sub">Sample by PrimeStack Services · WhatsApp +44 7900 081245</p>
+  </section>
+</div>
+
+<div class="tabs">
+  <button class="on" onclick="tab('book',this)">Book</button>
+  <button onclick="tab('mine',this)">My bookings</button>
+  <button onclick="tab('admin',this)">Admin</button>
+  <button onclick="tab('pkg',this)">Package</button>
+</div>
+
+<script>
+const services=[["Haircut & finish","45 min",35],["Colour & gloss","2 hrs",85],["Balayage","3 hrs",140],["Beard trim","30 min",18],["Kids cut","30 min",20],["Bridal styling","90 min",120]];
+const stylists=["Any stylist","Aisha","Marco","Priya","Tom"];
+const times=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
+let sel={service:0,stylist:0,time:null};
+let bookings=JSON.parse(localStorage.getItem("psdemo")||"[]");
+if(!bookings.length){bookings=[{ref:"PS-DEMO01",name:"Sample Customer",phone:"07700 900001",service:"Haircut & finish",stylist:"Aisha",date:"Tomorrow",time:"10:00",status:"confirmed"}];save()}
+function save(){localStorage.setItem("psdemo",JSON.stringify(bookings))}
+function render(){
+ document.getElementById("services").innerHTML=services.map((s,i)=>`<div class="card svc ${sel.service===i?'sel':''}" onclick="sel.service=${i};render()"><div><b>${s[0]}</b><br><small>${s[1]}</small></div><div class="price">£${s[2]}</div></div>`).join("");
+ document.getElementById("stylists").innerHTML=stylists.map((s,i)=>`<div class="chip ${sel.stylist===i?'sel':''}" onclick="sel.stylist=${i};render()">${s}</div>`).join("");
+ const d=document.getElementById("date").value;
+ document.getElementById("slots").innerHTML=times.map(t=>{
+   const booked=bookings.some(b=>b.date===d&&b.time===t&&b.status!=="cancelled")||t==="12:00";
+   return `<div class="chip ${booked?'booked':''} ${sel.time===t?'sel':''}" onclick="sel.time='${t}';render()">${t}${booked?' booked':''}</div>`}).join("");
+ const html=b=>`<div class="card bk"><div><b>${b.service}</b> <span class="tag ${b.status==='confirmed'?'conf':b.status==='cancelled'?'canc':''}">${b.status}</span><br><small>${b.name} · ${b.phone}<br>${b.date} at ${b.time} · ${b.stylist} · Ref ${b.ref}</small></div></div>`;
+ document.getElementById("my").innerHTML=bookings.length?bookings.map(html).join(""):"<p class='sub'>No bookings yet.</p>";
+ document.getElementById("admin").innerHTML=bookings.map((b,i)=>`<div class="card"><b>${b.service}</b> <span class="tag ${b.status==='confirmed'?'conf':b.status==='cancelled'?'canc':''}">${b.status}</span><br><small>${b.name} · ${b.phone} · ${b.date} ${b.time} · ${b.stylist}</small><div style="margin-top:10px"><button class="mini" onclick="setStatus(${i},'confirmed')">Confirm</button><button class="mini ghost" style="margin-top:0" onclick="setStatus(${i},'cancelled')">Cancel</button></div></div>`).join("");
+}
+function setStatus(i,s){bookings[i].status=s;save();render()}
+function book(){
+ const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),date=document.getElementById("date").value;
+ if(!name||!phone||!date||!sel.time){alert("Please choose date, time and add your name and phone.");return}
+ const ref="PS-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ bookings.unshift({ref,name,phone,service:services[sel.service][0],stylist:stylists[sel.stylist],date,time:sel.time,status:"pending"});
+ save();render();
+ document.getElementById("confirm").innerHTML=`<div class="note">✅ Booking received, ${name}.<br><b>${services[sel.service][0]}</b> on ${date} at ${sel.time} with ${stylists[sel.stylist]}.<br>Reference: <b>${ref}</b><br><small>This is a demo — no real appointment was made.</small></div>`;
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+function tab(id,btn){["book","mine","admin","pkg"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");render()}
+const dt=new Date();dt.setDate(dt.getDate()+1);
+document.getElementById("date").value=dt.toISOString().slice(0,10);
+document.getElementById("date").onchange=render;
+render();
+</script>
+</body>
+</html>
