@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 75" width="260" height="75">
+  <!-- Symmetrical Crest / Coat of Arms Silhouette -->
+  <g fill="#222222">
+    <!-- Central Shield -->
+    <path d="M 27 24 L 43 24 L 43 41 C 43 48, 35 53, 35 53 C 35 53, 27 48, 27 41 Z" />
+    <!-- Shield Divider and Internal Details (in white) -->
+    <path d="M 34.2 24 L 34.2 52.5 M 27 36 L 43 36" stroke="#FFFFFF" stroke-width="1.2" />
+    <circle cx="31" cy="30" r="1.5" fill="#FFFFFF" />
+    <circle cx="39" cy="30" r="1.5" fill="#FFFFFF" />
+    <polygon points="31,45 31,42 30,43.5" fill="#FFFFFF" />
+    <polygon points="39,45 39,42 40,43.5" fill="#FFFFFF" />
+
+    <!-- Left Supporter (Rearing Pegasus/Unicorn) -->
+    <path d="M 22 50 
+             C 21 44, 16 38, 17 32 
+             C 17 28, 14 26, 12 28 
+             C 10 29, 9 32, 11 35 
+             C 10 32, 7 30, 8 26 
+             C 9 22, 13 22, 15 26 
+             C 16 23, 19 23, 20 27 
+             C 21 32, 19 39, 23 45 
+             L 24 49 
+             Z" />
+    <!-- Left Supporter Foreleg and Wings -->
+    <path d="M 17 33 C 14 31, 11 30, 13 28" stroke="#222222" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M 19 36 C 15 35, 12 36, 14 34" stroke="#222222" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M 20 31 C 18 26, 14 22, 15 18 C 17 19, 19 23, 21 28 Z" />
+
+    <!-- Right Supporter (Rearing Lion) -->
+    <path d="M 48 50 
+             C 49 44, 54 38, 53 32 
+             C 53 28, 56 26, 58 28 
+             C 60 29, 61 32, 59 35 
+             C 60 32, 63 30, 62 26 
+             C 61 22, 57 22, 55 26 
+             C 54 23, 51 23, 50 27 
+             C 49 32, 51 39, 47 45 
+             L 46 49 
+             Z" />
+    <!-- Right Supporter Foreleg and Tail -->
+    <path d="M 53 33 C 56 31, 59 30, 57 28" stroke="#222222" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M 51 36 C 55 35, 58 36, 56 34" stroke="#222222" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M 52 47 C 56 46, 59 42, 58 38 C 58 36, 56 38, 55 42 Z" />
+
+    <!-- Top Helmet and Crest -->
+    <path d="M 31 22 C 31 17, 39 17, 39 22 Z" />
+    <path d="M 35 16 C 33 13, 33 10, 35 7 C 37 10, 37 13, 35 16 Z" />
+    <circle cx="35" cy="6" r="1.5" />
+
+    <!-- Bottom Scroll / Ribbon -->
+    <path d="M 12 51 Q 35 57 58 51 Q 58 55 54 55 Q 35 59 16 55 Z" />
+  </g>
+
+  <!-- Typography -->
+  <text x="72" y="36" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#111111">The Law Society</text>
+  <text x="72" y="52" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="10" font-weight="600" fill="#555555" letter-spacing="1">of England and Wales</text>
+</svg>

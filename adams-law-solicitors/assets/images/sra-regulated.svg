@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 75" width="220" height="75">
+  <!-- Shield Icon -->
+  <path d="M 15 18 C 26 15, 38 15, 49 18 C 49 39, 45 52, 32 62 C 19 52, 15 39, 15 18 Z" 
+        fill="#FFFFFF" 
+        stroke="#4A4A4A" 
+        stroke-width="3.5" 
+        stroke-linejoin="round" />
+  
+  <!-- Red Arrow bending up-right -->
+  <path d="M 23 25 
+           L 23 38 
+           C 23 45, 39 45, 39 38 
+           L 39 31 
+           L 44 31 
+           L 36 21 
+           L 28 31 
+           L 33 31 
+           L 33 38 
+           C 33 40, 29 40, 29 38 
+           L 29 25 
+           Z" 
+        fill="#A6192E" />
+
+  <!-- Regulatory Text -->
+  <text x="62" y="20" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="8" font-weight="600" fill="#555555" letter-spacing="1">REGULATED BY</text>
+  <text x="62" y="32" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="11" font-weight="800" fill="#A6192E" letter-spacing="0.5">SOLICITORS</text>
+  <text x="62" y="44" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="11" font-weight="800" fill="#A6192E" letter-spacing="0.5">REGULATION</text>
+  <text x="62" y="56" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="11" font-weight="800" fill="#A6192E" letter-spacing="0.5">AUTHORITY</text>
+  <text x="62" y="66" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="7" font-weight="700" fill="#555555" letter-spacing="0.5">▶ LEARN MORE</text>
+</svg>
