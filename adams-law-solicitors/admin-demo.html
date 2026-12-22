@@ -22,11 +22,15 @@ label{font-weight:600;font-size:.92rem}</style>
 <div class="demo-banner">PREVIEW DEMO for client review - not the live website. Contact details, SRA/company details, team info and any statistics must be confirmed before launch.</div>
 <nav class="navbar" aria-label="Main navigation"><div class="container">
 <a href="index.html" class="logo"><img src="assets/images/logo.svg" alt="Adams Law Logo" class="logo-img" width="44" height="44"><span class="logo-text"><span class="brand">Adams Law</span> <span class="tagline">Solicitors</span></span></a>
-<ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Our Team</a></li><li><a href="immigration.html">Immigration</a></li><li><a href="family-law.html">Family Law</a></li><li><a href="contact.html">Contact</a></li><li><a href="booking.html" class="nav-cta">Book Consultation</a></li><li><a href="admin-demo.html">Admin Demo</a></li></ul>
+<ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Our Team</a></li><li><a href="immigration.html">Immigration</a></li><li><a href="family-law.html">Family Law</a></li><li><a href="contact.html">Contact</a></li><li><a href="booking.html" class="nav-cta">Book Consultation</a></li></ul>
 </div></nav>
 <section class="hero-demo"><div class="container"><h1>Team Portal &amp; Admin Panel - Demo</h1>
 <p>This page only shows how the live panel works. GitHub Pages cannot run the real login (that needs PHP on the live server), so nothing here accepts real credentials or stores data.</p></div></section>
 <section class="section"><div class="container" style="max-width:860px">
+<h2>Hidden login - not linked on the website</h2>
+<p style="line-height:1.8">On the live site there is <strong>no login button or link anywhere</strong> - not in the menu, footer or any public page, so clients and visitors never see the panel. Staff open the private address directly:</p>
+<div class="card" style="margin:16px 0"><p style="font-family:monospace;font-size:1.05rem;line-height:2">your-domain.co.uk<strong>/firm-portal/</strong> &nbsp;-&nbsp; login<br>your-domain.co.uk<strong>/firm-portal/admin/</strong> &nbsp;-&nbsp; Admin panel<br>your-domain.co.uk<strong>/firm-portal/dashboard/</strong> &nbsp;-&nbsp; Consultant dashboard</p>
+<p style="font-size:.9rem">This address can be changed to a secret word before launch. The hidden address alone is not the security - the password, roles, login lock and session rules are. This demo page itself is also unlinked: it only opens if someone is given its direct link.</p></div>
 <h2>1. Login screen (live site)</h2>
 <div class="card" style="max-width:460px;margin:16px 0">
 <label>Official firm email<input type="email" placeholder="name@adamssolicitors.co.uk" disabled></label>
@@ -47,11 +51,11 @@ label{font-weight:600;font-size:.92rem}</style>
 <li>Click <strong>Grant Team Access</strong>. That person can now log in with that email + password.</li>
 <li>To remove access, Admin clicks delete next to the user. Access stops immediately.</li></ol>
 <h2>4. First-time setup (live site)</h2>
-<p style="line-height:1.8">There are no default passwords. On first run the server creates a one-time setup token file in the private data folder. Whoever has hosting file access reads that token, opens the login page, and creates the first Admin account. The token is deleted after setup.</p>
+<p style="line-height:1.8">There are no default passwords. On first run the server creates a one-time setup token file in the private data folder. Whoever has hosting file access reads that token, opens <strong>/firm-portal/</strong>, and creates the first Admin account. The token is deleted after setup.</p>
 </div></section>
 <footer class="footer"><div class="container">
 <p><strong>Adams Law Solicitors</strong> - UK Immigration &amp; Family Law, Birmingham (address, phone, email, SRA and company numbers to be confirmed by the firm before live).</p>
-<p><a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="admin-demo.html">Team / Admin Demo</a></p>
+<p><a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></p>
 <p style="opacity:.75;font-size:.88rem">Preview demo prepared by PrimeStack Services. This demo does not collect or send any data.</p>
 </div></footer>
 </body></html>
